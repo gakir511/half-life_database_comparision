@@ -1,2 +1,2 @@
 # halflife_comparison
-Half-life comparison of NuBase experimental values and Markitin theoretical values focusing on Beta minus decay. 
+Half-life comparison of NuBase experimental values and Marketin theoretical values, focusing on beta-minus decay. 
