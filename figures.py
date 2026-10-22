@@ -5,11 +5,11 @@ Review figures for the half-life comparison.
 
 Everything here assumes the beta-minus cleaning has already happened and the
 half-life is directly measured (no NuBase systematics extrapolations). Within
-that base of 1,025 nuclei, inclusion and exclusion depend ONLY on neutron
+that base of 995 nuclei, inclusion and exclusion depend ONLY on neutron
 emission.
 
-  BASE    1025  beta-minus, matched, measured half-life
-  STRICT   541  the above, with neutron emission at or below the 1% level in
+  BASE     995  beta-minus, matched, measured half-life
+  STRICT   512  the above, with neutron emission at or below the 1% level in
                 BOTH databases
 
 Outputs
@@ -17,7 +17,7 @@ Outputs
   fig3_trend.png         what Marketin predicts vs what NuBase measures
   fig4_nubase_filter.png how much of the Marketin-clean set NuBase removes
   fig5_criteria.png      NuBase criterion alone vs both criteria together
-  halflife_final_sample.csv   the 541 surviving nuclei with both half-lives
+  halflife_final_sample.csv   the 512 surviving nuclei with both half-lives
 
 Run halflife.py first; this script reads halflife_comparison.csv.
 """

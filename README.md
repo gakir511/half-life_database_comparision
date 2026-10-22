@@ -26,6 +26,7 @@ Below 1, it decays faster than predicted.
 - [Sample sizes and summary numbers](#sample-sizes-and-summary-numbers)
 - [Neutron-emission cut](#neutron-emission-cut-explored-not-used-for-final-plots)
 - [Output files](#output-files)
+- [Tests](#tests)
 - [Known issues / to-do](#known-issues--to-do)
 - [Repository history and cleanup log](#repository-history-and-cleanup-log)
 - [Open questions](#open-questions)
@@ -149,7 +150,7 @@ There are no placeholder half-lives.
 | `figures_ney.py` | **Final Ney plots** (`fig_ney_*.png`, `fig_ney_*_sets.png`) and `halflife_ney_comparison.csv`. Matches NuBase to Ney **directly**, not through the Marketin sample. |
 | `figures.py` | Review figures for the neutron cut: `fig1_progression`, `fig3_trend`, `fig4_nubase_filter`, `fig5_criteria`, and `halflife_final_sample.csv`. Also defines the shared colour palette and `load()`. |
 | `analyse_cut.py` | Follow-up on the cut: `halflife_cut_chart.png` (the cut on the chart of nuclides), `halflife_divergence.csv` (where the two databases disagree most on neutron emission) and `halflife_predictions.csv` (neutron-clean nuclei with no measured half-life). |
-| `halflife_test.py` | Unit tests for the parsers, unit conversion, known-value spot checks and merge integrity (see [Known issues](#known-issues--to-do)). |
+| `halflife_test.py` | Unit tests for the parsers, unit conversion, decay-mode parsing, known half-lives and the neutron cut (see [Tests](#tests)). |
 | `half_life_comparison.py` | **Legacy.** The first working version (Marketin vs NuBase ratio vs A only), kept for reference. |
 | `notes` | **Legacy.** A slightly different commented copy of that first version, without a `.py` extension. |
 
@@ -255,15 +256,26 @@ report ≤1 % neutron emission.
 
 ---
 
+## Tests
+
+```bash
+python -m unittest halflife_test -v
+```
+
+22 tests, all passing (2026-10-22). They work from any folder. They cover:
+- **Parsers:** physical ranges, no duplicates, placeholders and ¹⁹O dropped, and `Pn_nubase` is
+  NaN only for `unquantified` branches.
+- **Known half-lives:** ³H, ¹⁴C, ⁹⁰Sr, ¹³⁷Cs and ²⁰O in NuBase, and ²⁰O in Marketin.
+- **Unit conversion.**
+- **Decay-mode parsing:** uncertainties, summed channels, limits, `?`, `[..]` qualifiers and `IS`.
+- **Merge and cut:** every `clean` nucleus passes every rule, and `cut_reason == "kept"` exactly when `clean`.
+
 ## Known issues / to-do
 
-- **`halflife_test.py` doesn't run as-is.** It imports from `halflife_ratio`, the old module
-  name. Change line 27 to `from halflife import ...`. With that change, 52 of 53 tests pass.
-  The failure, `test_no_nan_values`, happens because `Pn_nubase` is intentionally `NaN` for
-  `unquantified` neutron branches, so the test needs updating rather than the code.
-  Run the tests with `python -m unittest halflife_test -v`.
-- **`figures.py` has an outdated docstring.** It says BASE = 1025 and STRICT = 541. The current
-  numbers are 995 and 512, after the ¹⁹O fix and the stricter β⁻-only filter. The code and outputs are correct.
+None open. Fixed on 2026-10-22:
+- `halflife_test.py` imported the old module name `halflife_ratio` and couldn't run. It was rewritten
+  against `halflife.py` (53 long tests → 22 short ones that cover more).
+- The `figures.py` docstring said BASE = 1025 and STRICT = 541. It now gives the current 995 and 512.
 
 ---
 
